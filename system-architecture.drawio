@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" modified="2026-11-09T12:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="logos-architect-overview" name="시스템 개요">
+    <mxGraphModel dx="1440" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Logos Architect" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="90" y="65" width="520" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="시스템 구성도" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="92" y="110" width="300" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0EA5E9;strokeWidth=2;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="260" width="260" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-icon-frame" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0EA5E9;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="185" y="282" width="70" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-icon-toolbar" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0EA5E9;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="187" y="284" width="66" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-dot-1" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0EA5E9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="193" y="288" width="4" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-dot-2" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0EA5E9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="201" y="288" width="4" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-dot-3" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#0EA5E9;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="209" y="288" width="4" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-title" value="사용자" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="100" y="345" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-description" value="웹 브라우저" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#0C4A6E;" vertex="1" parent="1">
+          <mxGeometry x="100" y="380" width="240" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="render" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="530" y="235" width="390" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-icon-top" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="268" width="70" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-icon-bottom" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="690" y="300" width="70" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-light-1" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#6366F1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="699" y="277" width="6" height="6" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-light-2" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#6366F1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="699" y="309" width="6" height="6" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-line-1" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#C7D2FE;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="711" y="278" width="38" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-line-2" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#C7D2FE;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="711" y="310" width="38" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="render-title" value="Render Web Service" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="550" y="334" width="350" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="render-description" value="React + Vite 웹&lt;br&gt;Fastify API" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#312E81;" vertex="1" parent="1">
+          <mxGeometry x="550" y="372" width="350" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="database" value="" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#10B981;strokeWidth=2;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="260" width="270" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="database-icon" value="" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="278" width="70" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="database-title" value="MongoDB Atlas" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="345" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="database-description" value="words 데이터" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontColor=#065F46;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="380" width="240" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="browser-render" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=14;fontColor=#475569;endArrow=block;endFill=1;" edge="1" parent="1" source="browser" target="render">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="render-database" value="데이터 연결" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=14;fontColor=#475569;endArrow=block;endFill=1;" edge="1" parent="1" source="render" target="database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
