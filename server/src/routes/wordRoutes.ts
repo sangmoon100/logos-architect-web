@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
 import HttpError = require('../errors/HttpError');
 import { parseQueryTags } from '../features/words/tagValidation';
 import { listTags, listWords } from '../features/words/wordRepository';
+import { searchWordsByTag } from '../features/words/atlasTagSearch';
 
 interface WordQuery {
   tags?: string | string[];
@@ -14,6 +15,11 @@ interface ParsedWordQuery {
   query: string;
   page: number;
   pageSize: number;
+}
+
+interface SemanticTagQuery {
+  q?: string | string[];
+  limit?: string | string[];
 }
 
 const DEFAULT_PAGE_SIZE = 20;
@@ -130,6 +136,98 @@ const wordRoutes: FastifyPluginAsync = async (fastify) => {
     async () => {
       const tags = await listTags();
       return { success: true, data: tags };
+    },
+  );
+
+  fastify.get<{ Querystring: SemanticTagQuery }>(
+    '/tags/semantic',
+    {
+      config: {
+        apiDoc: {
+          summary: '의미 기반 태그 검색',
+          description: '현재 비활성화된 API입니다.',
+          operationId: 'searchSemanticTags',
+          tags: ['Words'],
+          querystring: {
+            type: 'object',
+            required: ['q'],
+            properties: {
+              q: { type: 'string', minLength: 1, maxLength: MAX_SEARCH_LENGTH },
+              limit: { type: 'integer', minimum: 1, maximum: 100, default: 10 },
+            },
+          },
+          response: {
+            200: successEnvelope({
+              type: 'array',
+              items: {
+                type: 'object',
+                required: ['tag', 'score'],
+                properties: {
+                  tag: { type: 'string' },
+                  score: { type: 'number', minimum: -1, maximum: 1 },
+                },
+              },
+            }),
+            400: errorResponseSchema,
+            500: errorResponseSchema,
+            503: errorResponseSchema,
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { q, limit } = request.query;
+      if (typeof q !== 'string' || !q.trim() || q.length > MAX_SEARCH_LENGTH) {
+        throw new HttpError(400, 'INVALID_SEARCH', '검색어는 1~100자의 문자열이어야 합니다');
+      }
+      parsePositiveInteger(limit, 10, 'limit', 100);
+      throw new HttpError(503, 'SEMANTIC_SEARCH_DISABLED', '의미 기반 태그 검색은 비활성화되었습니다');
+    },
+  );
+
+  fastify.get<{ Querystring: SemanticTagQuery }>(
+    '/words/search',
+    {
+      config: {
+        apiDoc: {
+          summary: '태그 텍스트 기반 단어 검색',
+          description: 'Atlas Search로 태그를 텍스트 및 퍼지 검색하고 일치하는 단어를 반환합니다.',
+          operationId: 'searchWordsByTag',
+          tags: ['Words'],
+          querystring: {
+            type: 'object',
+            required: ['q'],
+            properties: {
+              q: { type: 'string', minLength: 1, maxLength: MAX_SEARCH_LENGTH },
+              limit: { type: 'integer', minimum: 1, maximum: 100, default: 10 },
+            },
+          },
+          response: {
+            200: successEnvelope({
+              type: 'array',
+              items: {
+                ...wordRecordSchema,
+                required: [...wordRecordSchema.required, 'score'],
+                properties: {
+                  ...wordRecordSchema.properties,
+                  score: { type: 'number', description: 'Atlas Search 관련성 점수' },
+                },
+              },
+            }),
+            400: errorResponseSchema,
+            500: errorResponseSchema,
+            503: errorResponseSchema,
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { q, limit } = request.query;
+      if (typeof q !== 'string' || !q.trim() || q.length > MAX_SEARCH_LENGTH) {
+        throw new HttpError(400, 'INVALID_SEARCH', '검색어는 1~100자의 문자열이어야 합니다');
+      }
+      const parsedLimit = parsePositiveInteger(limit, 10, 'limit', 100);
+      return { success: true, data: await searchWordsByTag(q.trim(), parsedLimit) };
     },
   );
 

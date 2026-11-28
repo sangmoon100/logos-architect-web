@@ -56,6 +56,8 @@ describe('Fastify application', () => {
       version: '1.2.0',
     });
     expect(specification.paths).toHaveProperty('/api/tags');
+    expect(specification.paths).toHaveProperty('/api/tags/semantic');
+    expect(specification.paths).toHaveProperty('/api/words/search');
     expect(specification.paths).toHaveProperty('/api/words');
     expect(specification.paths).toHaveProperty('/api/names/generate');
     expect(specification.paths).toHaveProperty('/health');

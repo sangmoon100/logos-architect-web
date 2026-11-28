@@ -11,6 +11,10 @@ jest.mock('../features/words/wordRepository', () => ({
   listCandidates: jest.fn(),
 }));
 
+jest.mock('../features/words/atlasTagSearch', () => ({
+  searchWordsByTag: jest.fn(),
+}));
+
 jest.mock('@fastify/static', () => {
   const fastifyPlugin = require('fastify-plugin');
   return fastifyPlugin(async () => {});
@@ -21,6 +25,7 @@ const wordRoutes = require('./wordRoutes');
 const { errorHandler } = require('../middleware/errorHandler');
 const HttpError = require('../errors/HttpError');
 const wordRepository = require('../features/words/wordRepository');
+const { searchWordsByTag } = require('../features/words/atlasTagSearch');
 
 async function request(app, baseUrl, route, options = {}) {
   const response = await fetch(`${baseUrl}${route}`, options);
@@ -54,6 +59,43 @@ describe('word API routes', () => {
       success: true,
       data: ['#게헨나', '#신비'],
     });
+  });
+
+  it('reports the old semantic search as disabled', async () => {
+    const response = await request(app, baseUrl, '/api/tags/semantic?q=%20mystery%20&limit=5');
+
+    expect(response.statusCode).toBe(503);
+    expect(response.body.error.code).toBe('SEMANTIC_SEARCH_DISABLED');
+    expect(searchWordsByTag).not.toHaveBeenCalled();
+  });
+
+  it('returns Atlas tag text matches as words', async () => {
+    const result = [{
+      word_en: 'Mystery', word_ko: '신비', pronunciation: '미스터리',
+      part_of_speech: 'noun', tags: ['#신비'], score: 1.2,
+    }];
+    searchWordsByTag.mockResolvedValue(result);
+    const response = await request(app, baseUrl, '/api/words/search?q=%20%EC%8B%A0%EB%B9%84%20&limit=5');
+
+    expect(response.statusCode).toBe(200);
+    expect(searchWordsByTag).toHaveBeenCalledWith('신비', 5);
+    expect(response.body).toEqual({ success: true, data: result });
+  });
+
+  it('rejects invalid Atlas search inputs', async () => {
+    for (const query of ['', '?q=%20', '?q=a&q=b', `?q=${'x'.repeat(101)}`, '?q=a&limit=0', '?q=a&limit=101']) {
+      const response = await request(app, baseUrl, `/api/words/search${query}`);
+      expect(response.statusCode).toBe(400);
+    }
+    expect(searchWordsByTag).not.toHaveBeenCalled();
+  });
+
+  it('uses the default result limit and propagates index unavailability', async () => {
+    searchWordsByTag.mockRejectedValue(new HttpError(503, 'SEARCH_UNAVAILABLE', '인덱스 없음'));
+    const response = await request(app, baseUrl, '/api/words/search?q=test');
+    expect(searchWordsByTag).toHaveBeenCalledWith('test', 10);
+    expect(response.statusCode).toBe(503);
+    expect(response.body.error.code).toBe('SEARCH_UNAVAILABLE');
   });
 
   it('passes repeated tags and search pagination through to the repository', async () => {

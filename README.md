@@ -27,6 +27,11 @@ npm test --prefix client   # 클라이언트 테스트
 
 `MONGODB_URI` 등 환경변수는 로컬에서 `server/.env`로 관리합니다. 자세한 설정은 [Render 배포 가이드](./docs/deployment/RENDER_DEPLOYMENT.md)를 참고하세요.
 
+## 임베딩 및 의미 기반 태그 검색
+
+- [임베딩 전처리 및 운영 가이드](./docs/api/EMBEDDING_GUIDE.md)
+- [태그 벡터 검색 API 명세](./docs/api/SEMANTIC_TAG_SEARCH_API.md)
+
 ## 문서
 
 - [프로젝트 문서](./docs/README.md)

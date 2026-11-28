@@ -44,6 +44,10 @@ async function start(): Promise<void> {
     );
   }
 
+  if (shutdownStarted) {
+    return;
+  }
+
   try {
     await app.listen({ port: config.port, host: '0.0.0.0' });
     console.log(`[server] listening | context(port=${config.port})`);
